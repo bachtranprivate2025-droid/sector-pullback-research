@@ -2,8 +2,9 @@ name: fetch-stock-data
 on:
   push:
     branches: [bt-stock-data]
+    paths: [fetch_stocks.py, universe_gics.csv, .github/workflows/fetch.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -14,9 +15,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q yfinance pandas
-      - run: mkdir -p out && python fetch_stocks.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: stocks-daily
-          path: out/stocks_daily.csv.gz
-          retention-days: 7
+      - run: mkdir -p data && python fetch_stocks.py && ls -la data
+      - name: Commit data to this branch
+        run: |
+          git config user.name github-actions && git config user.email actions@github.com
+          git add data/stocks_adj_oc.csv.gz && git commit -qm "data: adjusted open/close + volume" && git push -q

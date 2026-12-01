@@ -32,5 +32,8 @@ for i in range(0, len(ys), 50):
     time.sleep(3)
 out = pd.concat(frames)
 out["date"] = pd.to_datetime(out["date"]).dt.date
-out.to_csv("out/stocks_daily.csv.gz", index=False, compression="gzip")
+f = out["adjclose"] / out["close"]
+slim = pd.DataFrame({"symbol": out["symbol"], "date": out["date"], "o": (out["open"] * f).round(4),
+                     "c": out["adjclose"].round(4), "v": out["volume"].fillna(0).astype("int64")})
+slim.to_csv("data/stocks_adj_oc.csv.gz", index=False, compression="gzip")
 print("ok", out.symbol.nunique(), "rows", len(out), "bad", len(bad), bad[:30])
