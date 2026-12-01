@@ -1,0 +1,21 @@
+name: fetch-stock-data
+on:
+  push:
+    branches: [bt-stock-data]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: mkdir -p out && python fetch_stocks.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stocks-daily
+          path: out/stocks_daily.csv.gz
+          retention-days: 7
