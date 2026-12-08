@@ -1,0 +1,22 @@
+name: fetch-intraday-data
+on:
+  push:
+    branches: [bt-stock-data]
+    paths: [fetch_intraday.py, .github/workflows/fetch_intraday.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas
+      - run: mkdir -p data && python fetch_intraday.py && ls -la data
+      - name: Commit data to this branch
+        run: |
+          git config user.name github-actions && git config user.email actions@github.com
+          git add data/etf_1h.csv.gz data/etf_5m.csv.gz && git commit -qm "data: ETF intraday 1h (730d) + 5m (60d)" && git push -q
