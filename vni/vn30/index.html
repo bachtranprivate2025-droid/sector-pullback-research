@@ -57,6 +57,11 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:0 12px 10px}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
 h3{font-size:16px;margin:22px 0 8px}
+.views{display:flex;gap:4px;margin:18px 0 14px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--panel);width:fit-content;max-width:100%;flex-wrap:wrap}
+.views a{padding:9px 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none}
+.views a:hover{color:var(--fg)}
+.views a[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.views a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .note{font-size:13px;color:var(--muted)}
 code{font:13px var(--mono)}
 .box+ul{margin-top:18px}
@@ -72,9 +77,11 @@ code{font:13px var(--mono)}
 <main>
 <header>
 <div class="topbar"><div class="eyebrow">VN-Index · VN30 · Backtest 08/2020 – 13/11/2026</div><div class="theme" role="group" aria-label="Chế độ hiển thị"><button id="th-light" data-t="light" aria-pressed="false">Sáng</button><button id="th-dark" data-t="dark" aria-pressed="false">Tối</button><button id="th-auto" data-t="auto" aria-pressed="false">Theo máy</button></div></div>
-<h1>Khi VNI pullback</h1>
-<p class="sub">Rổ VN30 theo đúng từng kỳ, dữ liệu Finlens, phí 0,10% khứ hồi. Báo cáo lịch sử, không phải tín hiệu giao dịch.</p>
+<nav class="views" role="tablist" aria-label="Chọn báo cáo"><a href="#pullback" role="tab" data-v="up">Pullback · uptrend</a><a href="#downtrend" role="tab" data-v="dn">Downtrend dài</a></nav>
+<h1 id="h1">Khi VNI pullback</h1>
+<p class="sub" id="sub">Rổ VN30 theo đúng từng kỳ, dữ liệu Finlens, phí 0,10% khứ hồi. Báo cáo lịch sử, không phải tín hiệu giao dịch.</p>
 </header>
+<div id="v-up">
 
 <section>
 <div class="verdict">
@@ -215,8 +222,51 @@ code{font:13px var(--mono)}
 </ol>
 </section>
 
+
 <section>
-<h2>Khi VNI downtrend dài</h2>
+<h2>Trạng thái ngày 13/11/2026</h2>
+<p>VNI đóng cửa 1.734,9, sát MA20 (1.736,4) nhưng MA20 đang dốc xuống và VNI vẫn dưới MA200 (1.787,3). <span class="bad">Chưa có tín hiệu.</span> Nếu tín hiệu xuất hiện, danh sách RS 4 khung hiện tại:</p>
+<div class="box"><table id="rk"><tr><th>Mã</th><th>1 tuần</th><th>1 tháng</th><th>3 tháng</th><th>6 tháng</th><th>Trên MA50</th></tr></table></div>
+<p class="note">Thứ hạng thay đổi hằng ngày; cần tính lại tại ngày có tín hiệu.</p>
+</section>
+
+<section>
+<h2>Hạn chế</h2>
+<ul>
+<li>Chỉ 27 lệnh trong khoảng 6 năm: mẫu nhỏ, PF có thể dao động mạnh khi có thêm dữ liệu.</li>
+<li>Không tìm được kết quả kỳ review 01/2020 nên bắt đầu từ 08/2020; có thể sót vài lần thay giữa kỳ.</li>
+<li>Phí 0,10% khứ hồi; giá dùng là giá điều chỉnh của Finlens; chưa tính trượt giá ở phiên mở cửa và giới hạn thanh khoản.</li>
+<li>Tín hiệu và cách chọn được rút ra từ các nghiên cứu trước trên cùng giai đoạn, nên kết quả có thể cao hơn khi giao dịch thật.</li>
+</ul>
+</section>
+</div>
+<div id="v-dn" hidden>
+<section>
+<div class="verdict">
+<div class="v-title">Kết luận</div>
+<div class="v-grid">
+<div class="v-item"><span class="v-label">Bối cảnh</span><span>VNI dưới MA200, MA50 dưới MA200 và MA200 dốc xuống</span></div>
+<div class="v-item"><span class="v-label">Tín hiệu</span><span>MA10 của VNI cắt lên MA20, không bắt đáy trước đó</span></div>
+<div class="v-item"><span class="v-label">Mua</span><span><b>3 ngành RS 4 khung mạnh nhất</b>, mã dẫn đầu trong ngành, 30–50% vốn</span></div>
+<div class="v-item"><span class="v-label">Giữ</span><span><b>5 phiên</b>, tối đa 10; bán nếu VNI đóng lại dưới MA20</span></div>
+</div>
+<div class="v-compare">
+<div><b>4,13</b><span>Top 3 ngành RS</span></div>
+<div><b>2,76</b><span>Mua VNI</span></div>
+<div><b>2,32</b><span>Mua cả 19 ngành</span></div>
+<div class="weak"><b>0,90</b><span>Bắt đáy sweep</span></div>
+</div>
+<p class="v-note">Profit factor trên 26 lệnh, 19 ngành ICB cấp 2, 2008–11/2026, giữ 5 phiên. Phần lớn thời gian downtrend nên đứng ngoài.</p>
+</div>
+<div class="kpis">
+<div class="kpi"><b>4,13</b><span>Profit factor</span></div>
+<div class="kpi"><b>69%</b><span>Tỷ lệ lệnh thắng</span></div>
+<div class="kpi"><b>+1,28%</b><span>Lãi trung bình mỗi lệnh</span></div>
+<div class="kpi"><b>−2,9%</b><span>Lỗ lớn nhất một lệnh</span></div>
+</div>
+</section>
+<section>
+<h2>Chiến lược đã thử</h2>
 <p>Downtrend dài: VNI dưới MA200, MA50 dưới MA200 và MA200 dốc xuống so với 20 phiên trước. Từ 2008 có 10 giai đoạn như vậy (2010, 2011, 2015, 2016, 2018, 2020, 05/2022–05/2023…), chiếm khoảng 21% số phiên. Tín hiệu pullback ở trên không xuất hiện trong giai đoạn này vì MA20 không dốc lên.</p>
 <p>Đã thử 8 kiểu vào × 7 cách thoát × 3 cách chọn trên 19 ngành ICB cấp 2 (2008–11/2026). Mẫu được chia thành 2008–2017 để tìm và 2018–2026 để kiểm tra lại. Phí 0,10%, vào lệnh giá mở cửa phiên sau.</p>
 <div class="box"><table class="wrap1">
@@ -238,24 +288,15 @@ code{font:13px var(--mono)}
 </ol>
 <p class="note">Kiểm tra trên rổ cổ phiếu VN30 từng kỳ (2019–2026) chỉ có khoảng 10 lệnh và chưa ổn định: giữ 5 phiên PF 2,75, giữ 10 phiên PF 0,46. Lợi thế nằm ở chọn đúng ngành và giữ ngắn, chưa chắc đúng với từng mã. So với uptrend (PF khoảng 5), downtrend chỉ đạt khoảng 2,5–4 trên ngành.</p>
 </section>
-
-<section>
-<h2>Trạng thái ngày 13/11/2026</h2>
-<p>VNI đóng cửa 1.734,9, sát MA20 (1.736,4) nhưng MA20 đang dốc xuống và VNI vẫn dưới MA200 (1.787,3). <span class="bad">Chưa có tín hiệu.</span> Nếu tín hiệu xuất hiện, danh sách RS 4 khung hiện tại:</p>
-<div class="box"><table id="rk"><tr><th>Mã</th><th>1 tuần</th><th>1 tháng</th><th>3 tháng</th><th>6 tháng</th><th>Trên MA50</th></tr></table></div>
-<p class="note">Thứ hạng thay đổi hằng ngày; cần tính lại tại ngày có tín hiệu.</p>
-</section>
-
 <section>
 <h2>Hạn chế</h2>
 <ul>
 <li>Phần downtrend dài dùng chỉ số ngành ICB (giá chỉ số, chưa rõ có cộng cổ tức) và chỉ có 25–33 lệnh mỗi cấu hình.</li>
-<li>Chỉ 27 lệnh trong khoảng 6 năm: mẫu nhỏ, PF có thể dao động mạnh khi có thêm dữ liệu.</li>
-<li>Không tìm được kết quả kỳ review 01/2020 nên bắt đầu từ 08/2020; có thể sót vài lần thay giữa kỳ.</li>
-<li>Phí 0,10% khứ hồi; giá dùng là giá điều chỉnh của Finlens; chưa tính trượt giá ở phiên mở cửa và giới hạn thanh khoản.</li>
-<li>Tín hiệu và cách chọn được rút ra từ các nghiên cứu trước trên cùng giai đoạn, nên kết quả có thể cao hơn khi giao dịch thật.</li>
+<li>Kiểm tra trên rổ cổ phiếu VN30 chỉ có khoảng 10 lệnh và chưa ổn định; lợi thế nằm ở chọn ngành và giữ ngắn.</li>
+<li>Downtrend dài chỉ chiếm khoảng 21% số phiên, mỗi năm downtrend có khoảng 2–3 tín hiệu.</li>
 </ul>
 </section>
+</div>
 </main>
 <script>
 (()=>{const root=document.documentElement;const set=t=>{if(t==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);document.querySelectorAll('.theme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));try{localStorage.setItem('vni-theme',t)}catch(e){}};let t='auto';try{t=localStorage.getItem('vni-theme')||'auto'}catch(e){}set(t);document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.t)));})();
@@ -278,6 +319,15 @@ const maOrder=t=>{const m=t.match(/MA(\d+) (Daily|Weekly)/);return m?(m[2]==='We
 [...head.cells].forEach((th,ci)=>{th.style.cursor='pointer';th.title='Sắp xếp';th.tabIndex=0;let dir=-1;const go=()=>{dir=-dir;const rows=[...tb.rows].slice(1);rows.sort((a,b)=>{let x=a.cells[ci].textContent,y=b.cells[ci].textContent;let vx=ci===0?maOrder(x):num(x),vy=ci===0?maOrder(y):num(y);if(vx===null&&vy===null)return 0;if(vx===null)return 1;if(vy===null)return -1;if(typeof vx==='string'||typeof vy==='string')return String(vx).localeCompare(String(vy),'vi')*dir;return (vx-vy)*dir;});const body=head.parentNode;rows.forEach(r=>body.appendChild(r));[...head.cells].forEach(c=>c.textContent=c.textContent.replace(/ [▲▼]$/,''));th.textContent+=dir>0?' ▲':' ▼';};th.addEventListener('click',go);th.addEventListener('keydown',e=>{if(e.key==='Enter')go();});});})();
 const R=document.getElementById('rk');const fm=v=>`<span class="${v>=0?'good':'bad'}">${v>0?'+':''}${v.toLocaleString('vi-VN')}%</span>`;
 D.rank.forEach(x=>R.insertAdjacentHTML('beforeend',`<tr><td style="font-family:var(--mono);font-weight:600">${x.s}</td><td>${fm(x.w)}</td><td>${fm(x.m)}</td><td>${fm(x.q)}</td><td>${fm(x.h)}</td><td>${x.up?'Có':'Không'}</td></tr>`));
+{const T={up:['Khi VNI pullback','Rổ VN30 theo đúng từng kỳ, dữ liệu Finlens, phí 0,10% khứ hồi. Báo cáo lịch sử, không phải tín hiệu giao dịch.','VN-Index · VN30 · Backtest 08/2020 – 13/11/2026'],
+dn:['Khi VNI downtrend dài','Downtrend kéo dài 3–5 tháng: nên đánh gì, khi nào, giữ bao lâu. 19 ngành ICB cấp 2, dữ liệu Finlens 2008–11/2026, phí 0,10%.','VN-Index · Ngành ICB · Backtest 2008 – 11/2026']};
+const eb=document.querySelector('.eyebrow');
+const show=()=>{const v=location.hash==='#downtrend'?'dn':'up';
+document.getElementById('v-up').hidden=v!=='up';document.getElementById('v-dn').hidden=v!=='dn';
+document.querySelectorAll('.views a').forEach(a=>a.setAttribute('aria-selected',String(a.dataset.v===v)));
+document.getElementById('h1').textContent=T[v][0];document.getElementById('sub').textContent=T[v][1];if(eb)eb.textContent=T[v][2];
+if(v==='up'&&typeof drawEq==='function')requestAnimationFrame(()=>{try{drawEq()}catch(e){}});};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();}
 </script>
 </body>
 </html>
