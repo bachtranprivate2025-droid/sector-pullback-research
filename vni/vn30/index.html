@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Backtest VN30: khi VN-Index pullback về MA thì mua mã nào, 08/2020–11/2026.">
 <title>Khi VNI Pullback</title>
+<meta name="claude:search" content="Báo cáo backtest chứng khoán Việt Nam: khi VN-Index pullback về các đường MA thì mua cổ phiếu VN30 nào, giữ bao lâu, kèm phần chiến lược khi VN-Index downtrend dài. Có bảng profit factor sắp xếp được, biểu đồ tăng trưởng vốn, chế độ sáng và tối. Tương tự một báo cáo nghiên cứu định lượng hoặc trading playbook.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -40,6 +41,7 @@ p{margin:0 0 10px;max-width:68ch}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
+.wrap1 td:first-child{white-space:normal;min-width:220px}
 th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
 tr:last-child td{border-bottom:0}
 tr.hl td{background:var(--accent-soft);font-weight:600}
@@ -54,6 +56,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .chart svg{display:block;width:100%;height:auto}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:0 12px 10px}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+h3{font-size:16px;margin:22px 0 8px}
 .note{font-size:13px;color:var(--muted)}
 code{font:13px var(--mono)}
 .box+ul{margin-top:18px}
@@ -213,6 +216,30 @@ code{font:13px var(--mono)}
 </section>
 
 <section>
+<h2>Khi VNI downtrend dài</h2>
+<p>Downtrend dài: VNI dưới MA200, MA50 dưới MA200 và MA200 dốc xuống so với 20 phiên trước. Từ 2008 có 10 giai đoạn như vậy (2010, 2011, 2015, 2016, 2018, 2020, 05/2022–05/2023…), chiếm khoảng 21% số phiên. Tín hiệu pullback ở trên không xuất hiện trong giai đoạn này vì MA20 không dốc lên.</p>
+<p>Đã thử 8 kiểu vào × 7 cách thoát × 3 cách chọn trên 19 ngành ICB cấp 2 (2008–11/2026). Mẫu được chia thành 2008–2017 để tìm và 2018–2026 để kiểm tra lại. Phí 0,10%, vào lệnh giá mở cửa phiên sau.</p>
+<div class="box"><table class="wrap1">
+<tr><th style="text-align:left">Cách làm</th><th>Lệnh</th><th>PF 08–17</th><th>PF 18–26</th><th>Bỏ 3 tốt</th><th>Lỗ max</th></tr>
+<tr class="hl"><td style="text-align:left"><span class="pill g">Tín hiệu chính</span> <b>VNI: MA10 cắt lên MA20</b><br>Mua top 3 ngành RS · giữ 5 phiên</td><td>26</td><td>3,91</td><td>4,54</td><td>2,55</td><td>−2,9%</td></tr>
+<tr><td style="text-align:left"><span class="pill g">Tín hiệu phụ</span> VNI: MA10 cắt lên MA20<br>Mua top 3 ngành RS · giữ 10 phiên</td><td>25</td><td>5,82</td><td>2,53</td><td>2,42</td><td>−7,0%</td></tr>
+<tr><td style="text-align:left"><span class="pill w">Thận trọng</span> VNI đóng trên MA20 2 phiên liền<br>Mua VN30 / cả thị trường · thoát khi VNI đóng lại dưới MA20</td><td>33</td><td>1,9–2,7</td><td>4,3–5,5</td><td>1,8–1,9</td><td>−5,9%</td></tr>
+<tr><td style="text-align:left"><span class="pill b">Không dùng</span> Bắt đáy: sweep đáy 20 phiên, quá bán −2,5 ATR, RSI vượt 30</td><td>36–56</td><td>0,6–1,5</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td style="text-align:left"><span class="pill b">Không dùng</span> Short VN30F khi VNI hồi chạm MA20/MA50 rồi đóng dưới</td><td>10–16</td><td>PF 0,3–1,5</td><td></td><td>–</td><td>−10,7%</td></tr>
+<tr><td style="text-align:left"><span class="pill b">Không dùng</span> Giữ 20 phiên trở lên với bất kỳ tín hiệu nào</td><td>–</td><td>thấp nhất</td><td></td><td>–</td><td>–</td></tr>
+</table></div>
+<h3>Cách trade</h3>
+<ol>
+<li><b>Chờ</b> MA10 của VNI cắt lên MA20, khoảng 2–3 lần mỗi năm downtrend. Không bắt đáy trước đó.</li>
+<li><b>Mua</b> 3 ngành RS 4 khung tốt nhất, lấy mã dẫn đầu trong ngành. Không lọc thêm "trên MA10/20" vì mã mạnh thường chưa kịp vượt hai đường này.</li>
+<li><b>Vốn</b> 30–50% so với lúc uptrend.</li>
+<li><b>Thoát</b> sau 5 phiên, tối đa 10; bán ngay nếu VNI đóng cửa lại dưới MA20.</li>
+<li><b>Thời gian còn lại</b> giữ tiền, chờ VNI lấy lại MA200 rồi quay về tín hiệu pullback MA20.</li>
+</ol>
+<p class="note">Kiểm tra trên rổ cổ phiếu VN30 từng kỳ (2019–2026) chỉ có khoảng 10 lệnh và chưa ổn định: giữ 5 phiên PF 2,75, giữ 10 phiên PF 0,46. Lợi thế nằm ở chọn đúng ngành và giữ ngắn, chưa chắc đúng với từng mã. So với uptrend (PF khoảng 5), downtrend chỉ đạt khoảng 2,5–4 trên ngành.</p>
+</section>
+
+<section>
 <h2>Trạng thái ngày 13/11/2026</h2>
 <p>VNI đóng cửa 1.734,9, sát MA20 (1.736,4) nhưng MA20 đang dốc xuống và VNI vẫn dưới MA200 (1.787,3). <span class="bad">Chưa có tín hiệu.</span> Nếu tín hiệu xuất hiện, danh sách RS 4 khung hiện tại:</p>
 <div class="box"><table id="rk"><tr><th>Mã</th><th>1 tuần</th><th>1 tháng</th><th>3 tháng</th><th>6 tháng</th><th>Trên MA50</th></tr></table></div>
@@ -222,6 +249,7 @@ code{font:13px var(--mono)}
 <section>
 <h2>Hạn chế</h2>
 <ul>
+<li>Phần downtrend dài dùng chỉ số ngành ICB (giá chỉ số, chưa rõ có cộng cổ tức) và chỉ có 25–33 lệnh mỗi cấu hình.</li>
 <li>Chỉ 27 lệnh trong khoảng 6 năm: mẫu nhỏ, PF có thể dao động mạnh khi có thêm dữ liệu.</li>
 <li>Không tìm được kết quả kỳ review 01/2020 nên bắt đầu từ 08/2020; có thể sót vài lần thay giữa kỳ.</li>
 <li>Phí 0,10% khứ hồi; giá dùng là giá điều chỉnh của Finlens; chưa tính trượt giá ở phiên mở cửa và giới hạn thanh khoản.</li>
