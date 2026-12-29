@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Backtest VN30: khi VN-Index pullback về MA thì mua mã nào, 08/2020–11/2026.">
 <title>Khi VNI Pullback</title>
-<meta name="claude:search" content="Báo cáo backtest chứng khoán Việt Nam: khi VN-Index pullback về các đường MA thì mua cổ phiếu VN30 nào, giữ bao lâu, kèm phần chiến lược khi VN-Index downtrend dài. Có bảng profit factor sắp xếp được, biểu đồ tăng trưởng vốn, chế độ sáng và tối. Tương tự một báo cáo nghiên cứu định lượng hoặc trading playbook.">
+<meta name="claude:search" content="Báo cáo backtest chứng khoán Việt Nam: khi VN-Index pullback về các đường MA thì mua cổ phiếu VN30 nào, giữ bao lâu, kèm hai tab chiến lược khi VN-Index downtrend dài và khi VN-Index quá bán, có so sánh với SPY và QQQ. Có bảng profit factor sắp xếp được, biểu đồ tăng trưởng vốn, chế độ sáng và tối. Tương tự một báo cáo nghiên cứu định lượng hoặc trading playbook.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -61,7 +61,10 @@ h3{font-size:16px;margin:22px 0 8px}
 .views a{padding:9px 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none}
 .views a:hover{color:var(--fg)}
 .views a[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+@media(max-width:600px){.views a{padding:8px 11px;font-size:14px;min-height:40px}}
 .views a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+td.pos{color:var(--good)}td.neg{color:var(--bad)}
+details summary{cursor:pointer;font-weight:600;margin:10px 0}
 .note{font-size:13px;color:var(--muted)}
 code{font:13px var(--mono)}
 .box+ul{margin-top:18px}
@@ -77,7 +80,7 @@ code{font:13px var(--mono)}
 <main>
 <header>
 <div class="topbar"><div class="eyebrow">VN-Index · VN30 · Backtest 08/2020 – 13/11/2026</div><div class="theme" role="group" aria-label="Chế độ hiển thị"><button id="th-light" data-t="light" aria-pressed="false">Sáng</button><button id="th-dark" data-t="dark" aria-pressed="false">Tối</button><button id="th-auto" data-t="auto" aria-pressed="false">Theo máy</button></div></div>
-<nav class="views" role="tablist" aria-label="Chọn báo cáo"><a href="#pullback" role="tab" data-v="up">Pullback · uptrend</a><a href="#downtrend" role="tab" data-v="dn">Downtrend dài</a></nav>
+<nav class="views" role="tablist" aria-label="Chọn báo cáo"><a href="#pullback" role="tab" data-v="up">Pullback</a><a href="#downtrend" role="tab" data-v="dn">Downtrend dài</a><a href="#quaban" role="tab" data-v="os">Quá bán</a></nav>
 <h1 id="h1">Khi VNI pullback</h1>
 <p class="sub" id="sub">Rổ VN30 theo đúng từng kỳ, dữ liệu Finlens, phí 0,10% khứ hồi. Báo cáo lịch sử, không phải tín hiệu giao dịch.</p>
 </header>
@@ -256,7 +259,7 @@ code{font:13px var(--mono)}
 <div><b>2,32</b><span>Mua cả 19 ngành</span></div>
 <div class="weak"><b>0,90</b><span>Bắt đáy sweep</span></div>
 </div>
-<p class="v-note">Profit factor trên 26 lệnh, 19 ngành ICB cấp 2, 2008–11/2026, giữ 5 phiên. Phần lớn thời gian downtrend nên đứng ngoài; ngoại lệ đáng chú ý là hiệu ứng Tết (xem bên dưới).</p>
+<p class="v-note">Profit factor trên 26 lệnh, 19 ngành ICB cấp 2, 2008–11/2026, giữ 5 phiên. Phần lớn thời gian downtrend nên đứng ngoài; ngoại lệ là hiệu ứng Tết (xem bên dưới) và lệnh thăm dò sau quá bán dài (tab Quá bán).</p>
 </div>
 <div class="kpis">
 <div class="kpi"><b>4,13</b><span>Profit factor</span></div>
@@ -330,6 +333,64 @@ code{font:13px var(--mono)}
 </ul>
 </section>
 </div>
+<div id="v-os" hidden>
+<section>
+<div class="verdict">
+<div class="v-title">Kết luận</div>
+<div class="v-grid">
+<div class="v-item"><span class="v-label">Đặc điểm</span><span>VNI quá bán số đợt ngang SPY nhưng <b>nằm trong vùng quá bán lâu gần gấp đôi</b>; mua ngay lần chạm đầu thường bị kẹt</span></div>
+<div class="v-item"><span class="v-label">Tín hiệu</span><span>VNI dưới MA200, đã đóng cửa dưới MA20 − 2,5 ATR <b>ít nhất 5 phiên</b>, rồi có phiên đóng cửa trên đỉnh hôm trước</span></div>
+<div class="v-item"><span class="v-label">Mua</span><span>VNI/VN30; trong downtrend dài mua <b>top 3 ngành RS</b>. Vào giá mở cửa phiên sau</span></div>
+<div class="v-item"><span class="v-label">Thoát</span><span>VNI đóng cửa dưới <b>MA10</b> thì bán phiên sau; còn trên MA10 thì giữ, tối đa 30 phiên</span></div>
+</div>
+<div class="v-compare">
+<div><b>4,74</b><span>Dưới MA200 · VNI</span></div>
+<div><b>6,36</b><span>Downtrend dài · top 3 ngành</span></div>
+<div class="weak"><b>1,88</b><span>Mua ngay khi chạm quá bán</span></div>
+<div class="weak"><b>0,58</b><span>Short khi chạm quá bán</span></div>
+</div>
+<p class="v-note">Profit factor, VNI và 19 ngành ICB cấp 2, 2008–11/2026, phí 0,10%. Khoảng 2 lệnh mỗi năm; một nửa số lệnh bị cắt sau 2 phiên.</p>
+</div>
+<div class="kpis">
+<div class="kpi"><b>31</b><span>Lệnh khi VNI dưới MA200</span></div>
+<div class="kpi"><b>55%</b><span>Tỷ lệ lệnh thắng</span></div>
+<div class="kpi"><b>+2,1%</b><span>Lãi trung bình mỗi lệnh</span></div>
+<div class="kpi"><b>−4,0%</b><span>Lỗ lớn nhất một lệnh</span></div>
+</div>
+</section>
+<section>
+<h2>VNI quá bán so với SPY và QQQ</h2>
+<div class="box"><table>
+<tr><th style="text-align:left">Trung bình mỗi năm, 2009–2026</th><th>VNI</th><th>SPY</th><th>QQQ</th></tr>
+<tr><td style="text-align:left">Số đợt quá bán (dưới MA20 − 2,5 ATR)</td><td>3,6</td><td>3,3</td><td>2,9</td></tr>
+<tr class="hl"><td style="text-align:left">Số phiên nằm trong vùng quá bán</td><td><b>21</b></td><td>12</td><td>10</td></tr>
+<tr><td style="text-align:left">Số phiên RSI14 dưới 30</td><td><b>10</b></td><td>3,8</td><td>2,9</td></tr>
+<tr><td style="text-align:left">Mua khi RSI2 &lt; 10, bán khi vượt MA5 (PF)</td><td class="neg">0,67</td><td>1,72</td><td>1,62</td></tr>
+<tr><td style="text-align:left">3 phiên giảm liền khi uptrend, giữ 5 (PF)</td><td class="neg">0,80</td><td>1,92</td><td>–</td></tr>
+</table></div>
+<p>Kiểu "mua khi giảm sâu, giữ ngắn" ăn tiền với SPY lại lỗ với VNI: VNI đã giảm thì thường giảm tiếp vài phiên, rồi hồi mạnh và nhanh.</p>
+</section>
+<section>
+<h2>Backtest theo bối cảnh</h2>
+<h3>Downtrend dài (VNI dưới MA200, MA50 dưới MA200, MA200 dốc xuống)</h3><div class="box"><table class="wrap1"><tr><th style="text-align:left">Cách làm</th><th>Lệnh</th><th>PF 08–17</th><th>PF 18–26</th><th>PF</th><th>Bỏ 3 tốt</th><th>Thắng</th><th>Lỗ max</th></tr><tr class="hl"><td style="text-align:left"><span class="pill g">Dùng</span> Thăm dò · mua VNI · thoát dưới MA10</td><td>18</td><td>10,92</td><td>3,64</td><td><b>7,12</b></td><td>2,85</td><td>61%</td><td>−4,0%</td></tr><tr class="hl"><td style="text-align:left"><span class="pill g">Dùng</span> Thăm dò · top 3 ngành RS · thoát dưới MA10</td><td>18</td><td>5,01</td><td>8,27</td><td><b>6,36</b></td><td>2,17</td><td>72%</td><td>−2,2%</td></tr><tr><td style="text-align:left"><span class="pill w">Thận trọng</span> Cùng tín hiệu · VNI · giữ cố định 10 phiên</td><td>13</td><td>6,38</td><td>2,65</td><td><b>4,15</b></td><td>1,37</td><td>69%</td><td>−4,2%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Mua ngay khi chạm quá bán · VNI · giữ 10</td><td>17</td><td>0,97</td><td>2,02</td><td><b>1,51</b></td><td>0,55</td><td>59%</td><td>−10,5%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Mua ngay khi chạm quá bán · top 3 ngành RS · giữ 10</td><td>17</td><td>0,92</td><td>1,25</td><td><b>1,08</b></td><td>0,43</td><td>53%</td><td>−9,5%</td></tr></table></div><h3>VNI dưới MA200 (gồm cả downtrend dài)</h3><div class="box"><table class="wrap1"><tr><th style="text-align:left">Cách làm</th><th>Lệnh</th><th>PF 08–17</th><th>PF 18–26</th><th>PF</th><th>Bỏ 3 tốt</th><th>Thắng</th><th>Lỗ max</th></tr><tr class="hl"><td style="text-align:left"><span class="pill g">Dùng</span> Thăm dò · mua VNI · thoát dưới MA10</td><td>31</td><td>6,85</td><td>2,50</td><td><b>4,74</b></td><td>2,50</td><td>55%</td><td>−4,0%</td></tr><tr class="hl"><td style="text-align:left"><span class="pill g">Dùng</span> Thăm dò · top 3 ngành RS · thoát dưới MA10</td><td>31</td><td>1,91</td><td>7,08</td><td><b>3,25</b></td><td>1,65</td><td>61%</td><td>−5,6%</td></tr><tr><td style="text-align:left"><span class="pill w">Thận trọng</span> Cùng tín hiệu · VNI · giữ cố định 10 phiên</td><td>25</td><td>2,77</td><td>1,17</td><td><b>1,88</b></td><td>1,03</td><td>60%</td><td>−12,7%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Mua ngay khi chạm quá bán · VNI · giữ 10</td><td>36</td><td>1,11</td><td>2,83</td><td><b>1,88</b></td><td>1,21</td><td>64%</td><td>−10,5%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Mua ngay khi chạm quá bán · top 3 ngành RS · giữ 10</td><td>36</td><td>1,40</td><td>1,56</td><td><b>1,48</b></td><td>0,84</td><td>53%</td><td>−9,5%</td></tr></table></div><h3>Mọi thời điểm</h3><div class="box"><table class="wrap1"><tr><th style="text-align:left">Cách làm</th><th>Lệnh</th><th>PF 08–17</th><th>PF 18–26</th><th>PF</th><th>Bỏ 3 tốt</th><th>Thắng</th><th>Lỗ max</th></tr><tr><td style="text-align:left"><span class="pill w">Thận trọng</span> Thăm dò · mua VNI · thoát dưới MA10</td><td>37</td><td>4,39</td><td>1,70</td><td><b>3,12</b></td><td>1,64</td><td>46%</td><td>−4,0%</td></tr><tr><td style="text-align:left"><span class="pill w">Thận trọng</span> Thăm dò · top 3 ngành RS · thoát dưới MA10</td><td>37</td><td>1,86</td><td>5,50</td><td><b>2,85</b></td><td>1,57</td><td>59%</td><td>−5,6%</td></tr><tr><td style="text-align:left"><span class="pill w">Thận trọng</span> Cùng tín hiệu · VNI · giữ cố định 10 phiên</td><td>31</td><td>2,38</td><td>1,07</td><td><b>1,65</b></td><td>0,94</td><td>55%</td><td>−12,7%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Mua ngay khi chạm quá bán · VNI · giữ 10</td><td>61</td><td>1,03</td><td>2,48</td><td><b>1,74</b></td><td>1,22</td><td>59%</td><td>−10,5%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Mua ngay khi chạm quá bán · top 3 ngành RS · giữ 10</td><td>61</td><td>1,99</td><td>1,39</td><td><b>1,60</b></td><td>1,17</td><td>52%</td><td>−16,2%</td></tr></table></div>
+<h3>Short theo đà khi chạm quá bán</h3>
+<div class="box"><table class="wrap1"><tr><th style="text-align:left">Cách làm</th><th>Lệnh</th><th>PF 08–17</th><th>PF 18–26</th><th>PF</th><th>Bỏ 3 tốt</th><th>Thắng</th><th>Lỗ max</th></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Short VN30F khi vừa chạm quá bán, giữ 5 · Mọi thời điểm</td><td>64</td><td>1,47</td><td>0,45</td><td><b>0,77</b></td><td>0,54</td><td>41%</td><td>−11,5%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Short VN30F khi vừa chạm quá bán, giữ 5 · VNI dưới MA200</td><td>36</td><td>1,36</td><td>0,22</td><td><b>0,58</b></td><td>0,29</td><td>39%</td><td>−8,7%</td></tr><tr><td style="text-align:left"><span class="pill b">Không dùng</span> Short VN30F khi vừa chạm quá bán, giữ 5 · Downtrend dài</td><td>17</td><td>1,63</td><td>0,16</td><td><b>0,46</b></td><td>0,14</td><td>47%</td><td>−8,7%</td></tr></table></div>
+</section>
+<section>
+<h2>Danh sách lệnh</h2>
+<details open><summary>Downtrend dài · top 3 ngành RS · 18 lệnh</summary><div class="box"><table><tr><th style="text-align:left">Tín hiệu</th><th>Vào</th><th>Ra</th><th>Phiên</th><th>Lãi/lỗ</th><th style="text-align:left">Ngành mua</th></tr><tr><td style="text-align:left">16/08/2010</td><td>17/08/2010</td><td>18/08/2010</td><td>1</td><td class="neg">−0,7%</td><td style="text-align:left;white-space:normal;min-width:220px">Công nghệ Thông tin, Hóa chất, Thực phẩm và đồ uống</td></tr><tr><td style="text-align:left">27/08/2010</td><td>30/08/2010</td><td>13/09/2010</td><td>8</td><td class="pos">+1,1%</td><td style="text-align:left;white-space:normal;min-width:220px">Hóa chất, Bảo hiểm, Bán lẻ</td></tr><tr><td style="text-align:left">26/05/2011</td><td>27/05/2011</td><td>30/05/2011</td><td>1</td><td class="pos">+0,4%</td><td style="text-align:left;white-space:normal;min-width:220px">Ngân hàng, Bán lẻ, Y tế</td></tr><tr><td style="text-align:left">31/05/2011</td><td>01/06/2011</td><td>15/06/2011</td><td>10</td><td class="pos">+0,3%</td><td style="text-align:left;white-space:normal;min-width:220px">Bảo hiểm, Ngân hàng, Thực phẩm và đồ uống</td></tr><tr><td style="text-align:left">16/08/2011</td><td>17/08/2011</td><td>21/09/2011</td><td>24</td><td class="pos">+2,5%</td><td style="text-align:left;white-space:normal;min-width:220px">Y tế, Công nghệ Thông tin, Ngân hàng</td></tr><tr><td style="text-align:left">14/10/2011</td><td>17/10/2011</td><td>18/10/2011</td><td>1</td><td class="neg">−1,8%</td><td style="text-align:left;white-space:normal;min-width:220px">Y tế, Hóa chất, Hàng cá nhân và Gia dụng</td></tr><tr><td style="text-align:left">23/11/2011</td><td>24/11/2011</td><td>25/11/2011</td><td>1</td><td class="neg">−1,0%</td><td style="text-align:left;white-space:normal;min-width:220px">Viễn thông, Thực phẩm và đồ uống, Truyền thông</td></tr><tr><td style="text-align:left">30/12/2011</td><td>03/01/2012</td><td>04/01/2012</td><td>1</td><td class="pos">+0,0%</td><td style="text-align:left;white-space:normal;min-width:220px">Công nghệ Thông tin, Bán lẻ, Hàng cá nhân và Gia dụng</td></tr><tr><td style="text-align:left">10/01/2012</td><td>11/01/2012</td><td>15/02/2012</td><td>17</td><td class="pos">+8,2%</td><td style="text-align:left;white-space:normal;min-width:220px">Truyền thông, Công nghệ Thông tin, Ngân hàng</td></tr><tr><td style="text-align:left">22/12/2014</td><td>23/12/2014</td><td>24/12/2014</td><td>1</td><td class="pos">+0,7%</td><td style="text-align:left;white-space:normal;min-width:220px">Truyền thông, Ngân hàng, Bán lẻ</td></tr><tr><td style="text-align:left">25/01/2016</td><td>26/01/2016</td><td>14/03/2016</td><td>29</td><td class="pos">+4,3%</td><td style="text-align:left;white-space:normal;min-width:220px">Hàng và Dịch vụ Công nghiệp, Bất động sản, Truyền thông</td></tr><tr><td style="text-align:left">31/10/2018</td><td>01/11/2018</td><td>02/11/2018</td><td>1</td><td class="pos">+2,0%</td><td style="text-align:left;white-space:normal;min-width:220px">Bảo hiểm, Hóa chất, Truyền thông</td></tr><tr><td style="text-align:left">07/01/2019</td><td>08/01/2019</td><td>09/01/2019</td><td>1</td><td class="pos">+0,6%</td><td style="text-align:left;white-space:normal;min-width:220px">Hàng và Dịch vụ Công nghiệp, Thực phẩm và đồ uống, Ô tô và phụ tùng</td></tr><tr><td style="text-align:left">25/03/2020</td><td>26/03/2020</td><td>27/03/2020</td><td>1</td><td class="neg">−0,3%</td><td style="text-align:left;white-space:normal;min-width:220px">Ô tô và phụ tùng, Y tế, Truyền thông</td></tr><tr><td style="text-align:left">01/04/2020</td><td>03/04/2020</td><td>22/04/2020</td><td>13</td><td class="pos">+9,3%</td><td style="text-align:left;white-space:normal;min-width:220px">Truyền thông, Tài nguyên cơ bản, Y tế</td></tr><tr><td style="text-align:left">03/08/2020</td><td>04/08/2020</td><td>11/09/2020</td><td>27</td><td class="pos">+7,4%</td><td style="text-align:left;white-space:normal;min-width:220px">Tài nguyên cơ bản, Y tế, Công nghệ Thông tin</td></tr><tr><td style="text-align:left">05/10/2022</td><td>06/10/2022</td><td>07/10/2022</td><td>1</td><td class="neg">−2,2%</td><td style="text-align:left;white-space:normal;min-width:220px">Viễn thông, Truyền thông, Điện, nước và xăng dầu khí đốt</td></tr><tr><td style="text-align:left">13/10/2022</td><td>14/10/2022</td><td>18/10/2022</td><td>2</td><td class="pos">+1,0%</td><td style="text-align:left;white-space:normal;min-width:220px">Điện, nước và xăng dầu khí đốt, Truyền thông, Y tế</td></tr></table></div></details>
+<details><summary>VNI dưới MA200 · mua VNI · 31 lệnh</summary><div class="box"><table><tr><th style="text-align:left">Tín hiệu</th><th>Vào</th><th>Ra</th><th>Phiên</th><th>Lãi/lỗ</th></tr><tr><td style="text-align:left">18/12/2009</td><td>21/12/2009</td><td>13/01/2010</td><td>16</td><td class="pos">+8,4%</td></tr><tr><td style="text-align:left">26/05/2010</td><td>27/05/2010</td><td>28/05/2010</td><td>1</td><td class="pos">+3,5%</td></tr><tr><td style="text-align:left">16/08/2010</td><td>17/08/2010</td><td>18/08/2010</td><td>1</td><td class="neg">−0,1%</td></tr><tr><td style="text-align:left">27/08/2010</td><td>30/08/2010</td><td>13/09/2010</td><td>8</td><td class="pos">+2,1%</td></tr><tr><td style="text-align:left">04/03/2011</td><td>07/03/2011</td><td>16/03/2011</td><td>7</td><td class="pos">+0,3%</td></tr><tr><td style="text-align:left">26/05/2011</td><td>27/05/2011</td><td>30/05/2011</td><td>1</td><td class="pos">+2,4%</td></tr><tr><td style="text-align:left">31/05/2011</td><td>01/06/2011</td><td>15/06/2011</td><td>10</td><td class="pos">+4,6%</td></tr><tr><td style="text-align:left">16/08/2011</td><td>17/08/2011</td><td>21/09/2011</td><td>24</td><td class="pos">+16,5%</td></tr><tr><td style="text-align:left">14/10/2011</td><td>17/10/2011</td><td>18/10/2011</td><td>1</td><td class="neg">−2,0%</td></tr><tr><td style="text-align:left">23/11/2011</td><td>24/11/2011</td><td>25/11/2011</td><td>1</td><td class="neg">−1,5%</td></tr><tr><td style="text-align:left">30/12/2011</td><td>03/01/2012</td><td>04/01/2012</td><td>1</td><td class="neg">−0,7%</td></tr><tr><td style="text-align:left">10/01/2012</td><td>11/01/2012</td><td>15/02/2012</td><td>17</td><td class="pos">+13,5%</td></tr><tr><td style="text-align:left">03/12/2014</td><td>04/12/2014</td><td>09/12/2014</td><td>3</td><td class="neg">−1,7%</td></tr><tr><td style="text-align:left">22/12/2014</td><td>23/12/2014</td><td>24/12/2014</td><td>1</td><td class="pos">+0,8%</td></tr><tr><td style="text-align:left">03/04/2015</td><td>06/04/2015</td><td>07/04/2015</td><td>1</td><td class="neg">−1,1%</td></tr><tr><td style="text-align:left">26/08/2015</td><td>27/08/2015</td><td>28/08/2015</td><td>1</td><td class="pos">+1,6%</td></tr><tr><td style="text-align:left">08/12/2015</td><td>09/12/2015</td><td>10/12/2015</td><td>1</td><td class="neg">−1,9%</td></tr><tr><td style="text-align:left">25/01/2016</td><td>26/01/2016</td><td>14/03/2016</td><td>29</td><td class="pos">+8,4%</td></tr><tr><td style="text-align:left">31/10/2018</td><td>01/11/2018</td><td>02/11/2018</td><td>1</td><td class="neg">−0,6%</td></tr><tr><td style="text-align:left">07/01/2019</td><td>08/01/2019</td><td>09/01/2019</td><td>1</td><td class="neg">−0,2%</td></tr><tr><td style="text-align:left">04/12/2019</td><td>05/12/2019</td><td>06/12/2019</td><td>1</td><td class="neg">−0,8%</td></tr><tr><td style="text-align:left">09/12/2019</td><td>10/12/2019</td><td>11/12/2019</td><td>1</td><td class="neg">−0,7%</td></tr><tr><td style="text-align:left">25/03/2020</td><td>26/03/2020</td><td>27/03/2020</td><td>1</td><td class="pos">+0,4%</td></tr><tr><td style="text-align:left">01/04/2020</td><td>03/04/2020</td><td>22/04/2020</td><td>13</td><td class="pos">+9,3%</td></tr><tr><td style="text-align:left">03/08/2020</td><td>04/08/2020</td><td>11/09/2020</td><td>27</td><td class="pos">+7,6%</td></tr><tr><td style="text-align:left">27/04/2022</td><td>28/04/2022</td><td>29/04/2022</td><td>1</td><td class="neg">−0,6%</td></tr><tr><td style="text-align:left">05/10/2022</td><td>06/10/2022</td><td>07/10/2022</td><td>1</td><td class="neg">−4,0%</td></tr><tr><td style="text-align:left">13/10/2022</td><td>14/10/2022</td><td>18/10/2022</td><td>2</td><td class="pos">+0,1%</td></tr><tr><td style="text-align:left">02/11/2023</td><td>03/11/2023</td><td>20/11/2023</td><td>11</td><td class="pos">+0,3%</td></tr><tr><td style="text-align:left">11/04/2025</td><td>14/04/2025</td><td>23/04/2025</td><td>7</td><td class="neg">−1,7%</td></tr><tr><td style="text-align:left">29/07/2026</td><td>30/07/2026</td><td>14/08/2026</td><td>11</td><td class="pos">+3,4%</td></tr></table></div></details>
+</section>
+<section>
+<h2>Hạn chế</h2>
+<ul>
+<li>Tỷ lệ thắng chỉ khoảng 50–70%; lãi đến từ vài nhịp hồi lớn (2011, 2012, 2020). Phải chấp nhận nhiều lần cắt lỗ nhỏ liên tiếp, như năm 2019 và 2022.</li>
+<li>Giai đoạn 2018–2026 khi VNI dưới MA200, PF giảm còn 2,50 so với 6,85 ở 2008–2017.</li>
+<li>Downtrend dài chỉ có 18 lệnh. Giá chỉ số ngành do Finlens tính, chưa rõ có cộng cổ tức.</li>
+<li>Dữ liệu SPY, QQQ từ Yahoo (giá chưa điều chỉnh cổ tức, phí 0,02%); VNI từ TradingView và Finlens (phí 0,10%).</li>
+</ul>
+</section>
+</div>
 </main>
 <script>
 (()=>{const root=document.documentElement;const set=t=>{if(t==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);document.querySelectorAll('.theme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));try{localStorage.setItem('vni-theme',t)}catch(e){}};let t='auto';try{t=localStorage.getItem('vni-theme')||'auto'}catch(e){}set(t);document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.t)));})();
@@ -353,10 +414,11 @@ const maOrder=t=>{const m=t.match(/MA(\d+) (Daily|Weekly)/);return m?(m[2]==='We
 const R=document.getElementById('rk');const fm=v=>`<span class="${v>=0?'good':'bad'}">${v>0?'+':''}${v.toLocaleString('vi-VN')}%</span>`;
 D.rank.forEach(x=>R.insertAdjacentHTML('beforeend',`<tr><td style="font-family:var(--mono);font-weight:600">${x.s}</td><td>${fm(x.w)}</td><td>${fm(x.m)}</td><td>${fm(x.q)}</td><td>${fm(x.h)}</td><td>${x.up?'Có':'Không'}</td></tr>`));
 {const T={up:['Khi VNI pullback','Rổ VN30 theo đúng từng kỳ, dữ liệu Finlens, phí 0,10% khứ hồi. Báo cáo lịch sử, không phải tín hiệu giao dịch.','VN-Index · VN30 · Backtest 08/2020 – 13/11/2026'],
+os:['Khi VNI quá bán','VNI quá bán số đợt ngang SPY nhưng kéo dài gần gấp đôi: chờ đợt quá bán đủ dài, vào lệnh thăm dò, cắt nhanh nếu sai. VNI và 19 ngành ICB, 2008–11/2026, phí 0,10%.','VN-Index · SPY · QQQ · Backtest 2008 – 11/2026'],
 dn:['Khi VNI downtrend dài','Downtrend kéo dài 3–5 tháng: nên đánh gì, khi nào, giữ bao lâu. 19 ngành ICB cấp 2, dữ liệu Finlens 2008–11/2026, phí 0,10%.','VN-Index · Ngành ICB · Backtest 2008 – 11/2026']};
 const eb=document.querySelector('.eyebrow');
-const show=()=>{const v=location.hash==='#downtrend'?'dn':'up';
-document.getElementById('v-up').hidden=v!=='up';document.getElementById('v-dn').hidden=v!=='dn';
+const show=()=>{const v=location.hash==='#downtrend'?'dn':location.hash==='#quaban'?'os':'up';
+document.getElementById('v-up').hidden=v!=='up';document.getElementById('v-dn').hidden=v!=='dn';document.getElementById('v-os').hidden=v!=='os';
 document.querySelectorAll('.views a').forEach(a=>a.setAttribute('aria-selected',String(a.dataset.v===v)));
 document.getElementById('h1').textContent=T[v][0];document.getElementById('sub').textContent=T[v][1];if(eb)eb.textContent=T[v][2];
 if(v==='up'&&typeof drawEq==='function')requestAnimationFrame(()=>{try{drawEq()}catch(e){}});};
