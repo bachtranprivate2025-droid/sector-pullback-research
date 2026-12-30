@@ -63,6 +63,7 @@ h3{font-size:16px;margin:22px 0 8px}
 .views a[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 @media(max-width:600px){.views a{padding:8px 11px;font-size:14px;min-height:40px}}
 .views a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrapall td,.wrapall th{white-space:normal}.wrapall td:first-child{min-width:200px}
 td.pos{color:var(--good)}td.neg{color:var(--bad)}
 details summary{cursor:pointer;font-weight:600;margin:10px 0}
 .note{font-size:13px;color:var(--muted)}
@@ -233,6 +234,38 @@ code{font:13px var(--mono)}
 <p class="note">Thứ hạng thay đổi hằng ngày; cần tính lại tại ngày có tín hiệu.</p>
 </section>
 
+<section>
+<h2>Setup đẹp hay nhóm mạnh?</h2>
+<p>Phân kỳ RSI đẹp, nền tích lũy đẹp hay MA cắt đẹp trên Daily đều <b>không tự tạo ra lợi thế</b>. Thứ quyết định kết quả là <b>thời điểm</b> (VNI pullback) và <b>nhóm mạnh</b> (L4K / gần đỉnh 52 tuần).</p>
+<div class="box"><table class="wrapall">
+<tr><th style="text-align:left">Setup trên cổ phiếu · giữ 20 phiên · VN100 2013–09/2025</th><th>Lệnh</th><th>PF tất cả</th><th>Top 20% L4K</th><th>Giữa</th><th>Yếu nhất 20%</th></tr>
+<tr class="hl"><td style="text-align:left">Không setup: vào ngày bất kỳ (mỗi 10 phiên)</td><td>6428</td><td>1,58</td><td><b>1,80</b></td><td>1,57</td><td>1,38</td></tr><tr><td style="text-align:left">Phân kỳ RSI tăng (đáy thấp hơn, RSI cao hơn, có nến xác nhận)</td><td>516</td><td>1,21</td><td><b>3,61</b> (13 lệnh)</td><td>1,40</td><td class="neg">0,91</td></tr><tr><td style="text-align:left">Tích lũy 30 phiên (biên < 12%) rồi phá nền, trên MA50</td><td>1340</td><td>1,51</td><td><b>1,37</b></td><td>1,65</td><td class="neg">0,67</td></tr><tr><td style="text-align:left">MA10 cắt lên MA20 (Daily)</td><td>4184</td><td>1,55</td><td><b>1,55</b></td><td>1,63</td><td>1,26</td></tr><tr><td style="text-align:left">Giá vượt cả MA10/20/50 (Daily)</td><td>5013</td><td>1,46</td><td><b>1,32</b></td><td>1,53</td><td>1,75</td></tr>
+</table></div>
+<div class="box"><table class="wrap1">
+<tr><th style="text-align:left">So sánh nhanh · giữ 20 phiên</th><th>PF</th></tr>
+<tr><td style="text-align:left">Setup đẹp nhất trên cổ phiếu, không xét nhóm</td><td>1,21–1,55</td></tr>
+<tr><td style="text-align:left">Top 20% L4K vào ngày bất kỳ, không cần setup</td><td>1,80</td></tr>
+<tr><td style="text-align:left">VNI pullback MA20 ±0,75 ATR + 10 mã L4K</td><td>4,06</td></tr>
+<tr class="hl"><td style="text-align:left">VNI pullback MA20 ±0,75 ATR + 10 mã gần đỉnh 52 tuần</td><td><b>6,90</b></td></tr>
+</table></div>
+<ul>
+<li><b>Không quan trọng setup đẹp thế nào:</b> cả 4 setup đều không hơn vào lệnh ngày bất kỳ (PF 1,58). Mã nằm trong top 20% L4K, vào ngày bất kỳ không cần setup, đã đạt 1,80, cao hơn mọi setup.</li>
+<li><b>Nhóm mạnh thắng phần lớn trường hợp:</b> mã top L4K có PF cao nhất khi không có setup và với phân kỳ RSI; nhóm yếu nhất thua ở phân kỳ RSI (0,91) và tích lũy (0,67). Ngoại lệ: với tích lũy và giá vượt 3 MA, nhóm giữa hoặc nhóm yếu đôi khi nhỉnh hơn, nên đây là xu hướng chung, không phải tuyệt đối.</li>
+<li><b>Cộng thời điểm VNI pullback vào nhóm mạnh</b> mới tạo lợi thế lớn: PF tăng từ khoảng 1,5 lên 4–7.</li>
+</ul>
+<h3>MA10 cắt MA20 khi VNI pullback: leader hay lagger?</h3>
+<p>Tín hiệu VNI pullback về vùng MA ±0,75 ATR. Mỗi cổ phiếu là một lệnh, giữ 20 phiên; nhóm theo thứ hạng L4K tại ngày tín hiệu. Số nhỏ sau dấu chấm là số lệnh.</p>
+<div class="box"><table class="wrapall">
+<tr><th style="text-align:left">Cách vào</th><th>Leader (top 20% L4K)</th><th>Giữa</th><th>Lagger (đáy 20%)</th></tr>
+<tr><td style="text-align:left">VNI về MA10 · Mua ngay sau tín hiệu VNI</td><td>2,10<span class="muted" style="font-size:12px"> · 892</span></td><td>1,73<span class="muted" style="font-size:12px"> · 2578</span></td><td>1,21<span class="muted" style="font-size:12px"> · 813</span></td></tr><tr><td style="text-align:left">VNI về MA10 · Chờ cổ phiếu có MA10 cắt lên MA20 (≤10 phiên)</td><td>1,28<span class="muted" style="font-size:12px"> · 68</span></td><td>1,61<span class="muted" style="font-size:12px"> · 667</span></td><td>1,42<span class="muted" style="font-size:12px"> · 300</span></td></tr><tr><td style="text-align:left">VNI về MA10 · Mã không có MA cắt, mua ngay</td><td>2,04<span class="muted" style="font-size:12px"> · 734</span></td><td>1,57<span class="muted" style="font-size:12px"> · 1638</span></td><td>1,03<span class="muted" style="font-size:12px"> · 464</span></td></tr><tr class="hl"><td style="text-align:left">VNI về MA20 · Mua ngay sau tín hiệu VNI</td><td>2,45<span class="muted" style="font-size:12px"> · 687</span></td><td>2,08<span class="muted" style="font-size:12px"> · 1974</span></td><td>1,69<span class="muted" style="font-size:12px"> · 622</span></td></tr><tr><td style="text-align:left">VNI về MA20 · Chờ cổ phiếu có MA10 cắt lên MA20 (≤10 phiên)</td><td>1,77<span class="muted" style="font-size:12px"> · 68</span></td><td>1,89<span class="muted" style="font-size:12px"> · 563</span></td><td>1,58<span class="muted" style="font-size:12px"> · 199</span></td></tr><tr><td style="text-align:left">VNI về MA20 · Mã không có MA cắt, mua ngay</td><td>2,38<span class="muted" style="font-size:12px"> · 639</span></td><td>1,58<span class="muted" style="font-size:12px"> · 1467</span></td><td class="neg">0,82<span class="muted" style="font-size:12px"> · 436</span></td></tr><tr><td style="text-align:left">VNI về MA50 · Mua ngay sau tín hiệu VNI</td><td>1,41<span class="muted" style="font-size:12px"> · 524</span></td><td>1,26<span class="muted" style="font-size:12px"> · 1488</span></td><td class="neg">0,86<span class="muted" style="font-size:12px"> · 471</span></td></tr><tr><td style="text-align:left">VNI về MA50 · Chờ cổ phiếu có MA10 cắt lên MA20 (≤10 phiên)</td><td class="neg">0,70<span class="muted" style="font-size:12px"> · 95</span></td><td>1,07<span class="muted" style="font-size:12px"> · 443</span></td><td>1,63<span class="muted" style="font-size:12px"> · 103</span></td></tr><tr><td style="text-align:left">VNI về MA50 · Mã không có MA cắt, mua ngay</td><td>1,16<span class="muted" style="font-size:12px"> · 440</span></td><td class="neg">0,92<span class="muted" style="font-size:12px"> · 1079</span></td><td class="neg">0,63<span class="muted" style="font-size:12px"> · 373</span></td></tr>
+</table></div>
+<ul>
+<li><b>VNI về MA10/MA20 và mua ngay: leader luôn thắng lagger.</b> Tín hiệu MA20: leader PF 2,45, lagger 1,69; lagger không có MA cắt chỉ 0,82. Nhưng nếu <b>chờ MA10 cắt MA20</b> thì khoảng cách gần như mất (VNI về MA10: leader 1,28, lagger 1,42).</li>
+<li><b>Chờ MA10 cắt MA20 làm leader kém đi</b> (2,45 → 1,77): leader thường chưa từng gãy nên không có điểm cắt (chỉ khoảng 1/10 leader có), và khi cắt thì nhịp hồi đã đi được một đoạn. MA cắt chỉ giúp lagger đỡ tệ hơn (0,82 → 1,58).</li>
+<li><b>VNI về MA50 (chỉnh sâu):</b> mọi nhóm đều yếu; lagger có MA cắt nhỉnh hơn leader (1,63 so với 0,70) – nhất quán với kết luận cũ là chỉnh sâu thì RS mạnh mất lợi thế.</li>
+</ul>
+<p class="note">Phân kỳ RSI: giá đóng cửa đáy 20 phiên thấp hơn đáy 10–60 phiên trước, RSI14 cao hơn ít nhất 3 điểm và dưới 40, có nến đóng trên đỉnh hôm trước trong 3 phiên. Tích lũy: biên độ 30 phiên dưới 12%, giá đóng vượt đỉnh nền và trên MA50 (không có dữ liệu khối lượng). Top 20% L4K với phân kỳ RSI chỉ có 13 lệnh. Rổ là thành phần VN100 hiện tại nên lợi nhuận tuyệt đối bị thổi phồng.</p>
+</section>
 <section>
 <h2>Hạn chế</h2>
 <ul>
